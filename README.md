@@ -46,7 +46,7 @@ pnpm data:verify
 - 跟打支持分组练习、限时冲刺、逐段提速、耐力、无尽词流及综合测试。
 - 自由练习可选择文章或输入自己的文本；原文标点与换行保留，成绩仅计算汉字。
 - 字根与汉字编码速查、末笔识别码表、错字回忆、JSON 存档导入导出。
-- 独立的「查字」页（`#/lookup`）按当前五笔方案查询简繁汉字的全码、简码和字根拆分，每次最多查询 24 个不同的字。
+- 「查字」页（`#/lookup`）支持 86 版、98 王码和新世纪版，每次最多查 24 个不同的汉字。拆字图按所选方案从左到右展示，每幅都保留整字，只加深当前字根；末笔识别码不另画一步。该方案尚无可靠笔画分组时，显示已有的文字拆分。
 
 ### 输入方式
 
@@ -109,6 +109,7 @@ Pinia 管理学习状态；进度保存在当前浏览器的 localStorage：
 课程、引擎、码表构建脚本与字根字体来自 [LtyWK/wubi-practice](https://github.com/LtyWK/wubi-practice)，对应参考版本 `b5ad4f5e0ac82227311b4dd9229b2e8d799a20ed`；本项目进行了 JavaScript/Pinia 迁移、无门槛选关与 Herdr 风格改造。
 
 - 86 码表：[RIME rime-wubi](https://github.com/rime/rime-wubi)；拆字资料来自 [hantang/search-wubi](https://github.com/hantang/search-wubi)。
+- 86 拆字图使用上述拆字资料的笔画编号，配合 [Hanzi Writer Data](https://github.com/chanind/hanzi-writer-data) 的笔画轮廓。轮廓由 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) 从文鼎科技（Arphic Technology）的字体提取；本站提取轮廓并与字根分组打包，字形数据依 [Arphic Public License](public/ARPHICPL.TXT) 分发。
 - 98 码表与字根：感谢 [98wb](https://github.com/98wb)、[yanhuacuo/98wubi-tables](https://github.com/yanhuacuo/98wubi-tables)。
 - 新世纪版：单字全码和简体首选简码按[王码大一统 2018 码表](https://06wb.github.io/Tables/index.html)核对；拆分参考[空山明月的 06 拆分表](https://github.com/mrshiqiqi/rime-wubi/blob/54d50759a29577e9fdcd8509463669225303e028/tables/06/wb_spelling.dict.yaml)，扩展单字全码参考 [byujiang/wubi06_rime（GPL-3.0，原始码表署名 Wozy）](https://github.com/byujiang/wubi06_rime/tree/fc1cedbb21cde3ca160ce291888fa70697720ab3)。字根键位参考[王码简体字根键位图](https://github.com/CNMan/UnicodeCJK-WuBi06/issues/15)，字形沿用站内已有的黑体字根字体。
 - IBM Plex Mono：字体协议保留在 `public/IBM-Plex-Mono-LICENSE.txt` 和 `src/shared/styles/fonts/LICENSE.txt`。
