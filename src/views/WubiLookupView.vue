@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onMounted, ref, shallowRef } from "vue";
+import LookupDecomposition from "@/components/LookupDecomposition.vue";
 import { useUiSettings } from "@/composables/useUiSettings.js";
 import { loadAllChars } from "@/data/loader.js";
 import { SCHEME_LABELS } from "@/schemes/catalog.js";
@@ -83,14 +84,17 @@ function lookup() {
     <p v-else-if="results">未检测到汉字，请输入要查询的汉字。</p>
   </div>
 
-  <section v-for="{ char, entry } in results" :key="char" class="reference-result lookup-result">
+  <section v-for="{ char, entry } in results" :key="scheme + char" class="reference-result lookup-result">
     <h2>{{ char }}</h2>
     <p v-if="!entry">当前方案的码表未收录此字。</p>
     <dl v-else>
       <dt>全码</dt>
       <dd>
         <code>{{ entry.code.toUpperCase() }}</code>
-        <span v-if="entry.idcode" class="badge">含末笔识别码</span>
+        <span v-if="entry.idcode" class="badge">
+          末笔识别码
+          <kbd v-if="entry.radicals.length === entry.code.length">{{ entry.code.at(-1).toUpperCase() }}</kbd>
+        </span>
       </dd>
       <dt>简码</dt>
       <dd v-if="entry.short.length">
@@ -98,12 +102,10 @@ function lookup() {
         <span class="muted">按空格上屏</span>
       </dd>
       <dd v-else class="muted">无简码</dd>
-      <template v-if="entry.radicals.length">
-        <dt>字根</dt>
-        <dd class="root-glyphs">
-          {{ entry.radicals.map(([root, key]) => `${root} ${key.toUpperCase()}`).join(" · ") }}
-        </dd>
-      </template>
+      <dt class="diagram-label">拆字图</dt>
+      <dd>
+        <LookupDecomposition :char="char" :scheme="scheme" :entry="entry" />
+      </dd>
     </dl>
   </section>
 </template>
@@ -149,14 +151,13 @@ function lookup() {
   color: var(--ink-muted);
   font-size: 14px;
 }
+.diagram-label {
+  align-self: start;
+}
 .lookup-result dd {
   margin: 0;
 }
 .lookup-result dd > :not(:last-child) {
   margin-inline-end: 10px;
-}
-.lookup-result .root-glyphs {
-  font-size: 18px;
-  letter-spacing: normal;
 }
 </style>

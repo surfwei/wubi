@@ -1,8 +1,8 @@
 /**
- * 所有 generated JSON 的懒加载器（构建期静态展开，支持方案化路径）。
+ * 码表与练习数据的懒加载器；拆字图分片仅在查字时索引。
  * 数据由 `pnpm data:build` 生成到 src/data/generated/{scheme}/。
  */
-const modules = import.meta.glob("./generated/**/*.json");
+const modules = import.meta.glob(["./generated/*.json", "./generated/wubi*/*.json"]);
 
 function loadJson(path) {
   const loader = modules[`./generated/${path}`];
