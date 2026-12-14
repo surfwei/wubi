@@ -10,7 +10,7 @@
     "preview": "vp preview --host 0.0.0.0 --port 4176 --strictPort",
     "lint": "eslint .",
     "test": "node --test",
-    "data:build": "node scripts/build-chars.js wubi86 && node scripts/build-zigen.js wubi86 && node scripts/build-chars.js wubi98 && node scripts/build-zigen.js wubi98 && node scripts/build-chars.js wubi06 && node scripts/build-zigen.js wubi06 && node scripts/build-words.js",
+    "data:build": "node scripts/build-chars.js wubi86 && node scripts/build-lookup-diagrams.js && node scripts/build-zigen.js wubi86 && node scripts/build-chars.js wubi98 && node scripts/build-zigen.js wubi98 && node scripts/build-chars.js wubi06 && node scripts/build-zigen.js wubi06 && node scripts/build-words.js",
     "data:verify": "node scripts/verify-data.js wubi86 && node scripts/verify-data.js wubi98 && node scripts/verify-data.js wubi06 && node scripts/verify-articles.js"
   },
   "dependencies": {
@@ -32,6 +32,7 @@
     "@vitejs/plugin-vue": "6.0.10",
     "eslint": "10.13.0",
     "eslint-plugin-jsdoc": "65.4.2",
+    "hanzi-writer-data": "2.0.1",
     "tailwindcss": "4.3.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
     "vite-plus": "1.4.0"
